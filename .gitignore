@@ -1,0 +1,19 @@
+# Maven & IDE
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local configuration with database credentials
+src/main/resources/application-local.properties
+application-local.properties
+
+# Local uploaded images
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
