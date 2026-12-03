@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="auth-wrapper">
+    <div class="card">
+        <h2 style="margin-top:0;margin-bottom:0.4rem;">Create Creator Account</h2>
+        <p style="color:var(--text-muted);margin-top:0;margin-bottom:1.25rem;">
+            Start designing custom birthday and anniversary pages.
+        </p>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/register}" th:object="${registerDto}" method="post">
+            <div class="form-group">
+                <label class="form-label" for="fullName">Full Name</label>
+                <input class="form-control" type="text" id="fullName" th:field="*{fullName}"
+                       placeholder="e.g., Rahul Sharma" required>
+                <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-control" type="email" id="email" th:field="*{email}"
+                       placeholder="rahul@example.com" required>
+                <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" type="password" id="password" th:field="*{password}"
+                       placeholder="Minimum 6 characters" required>
+                <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm Password</label>
+                <input class="form-control" type="password" id="confirmPassword" th:field="*{confirmPassword}"
+                       placeholder="Re-enter password" required>
+                <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Register</button>
+        </form>
+
+        <p style="margin-top:1.25rem;margin-bottom:0;text-align:center;color:var(--text-muted);font-size:0.92rem;">
+            Already registered?
+            <a th:href="@{/login}" style="color:var(--primary);font-weight:700;">Sign in</a>
+        </p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

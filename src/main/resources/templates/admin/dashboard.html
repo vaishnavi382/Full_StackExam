@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container" style="padding:2rem 1.25rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+            <h1 style="margin:0;">Admin Dashboard</h1>
+            <p style="margin:0.25rem 0 0;color:var(--text-muted);">
+                Manage registered creators, roles, and all published occasion pages.
+            </p>
+        </div>
+        <a th:href="@{/dashboard}" class="btn btn-secondary">Creator View</a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <!-- Admin Stats -->
+    <div class="grid grid-4" style="margin-bottom:2rem;">
+        <div class="stat-card">
+            <div class="stat-label">Registered Users</div>
+            <div class="stat-value" th:text="${stats.totalUsers}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Occasion Pages</div>
+            <div class="stat-value" th:text="${stats.totalPages}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Published Pages</div>
+            <div class="stat-value" style="color:var(--success);" th:text="${stats.publishedPages}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Platform Views</div>
+            <div class="stat-value" style="color:var(--primary);" th:text="${stats.totalViews}">0</div>
+        </div>
+    </div>
+
+    <!-- Registered Users -->
+    <h2 style="margin-bottom:0.75rem;">Registered Users</h2>
+    <div class="table-wrap" style="margin-bottom:2.25rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Manage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.id}">1</td>
+                    <td style="font-weight:700;" th:text="${u.fullName}">Name</td>
+                    <td th:text="${u.email}">email@example.com</td>
+                    <td><span class="badge badge-role" th:text="${u.role}">CREATOR</span></td>
+                    <td>
+                        <span th:if="${u.enabled}" class="badge badge-published">Active</span>
+                        <span th:unless="${u.enabled}" class="badge badge-draft">Disabled</span>
+                    </td>
+                    <td>
+                        <div class="actions-row">
+                            <form th:action="@{'/admin/users/' + ${u.id} + '/toggle-status'}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-warning btn-sm"
+                                        th:text="${u.enabled ? 'Disable' : 'Enable'}">Toggle</button>
+                            </form>
+                            <form th:action="@{'/admin/users/' + ${u.id} + '/toggle-role'}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-secondary btn-sm">Switch Role</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- All Occasion Pages -->
+    <h2 style="margin-bottom:0.75rem;">All Occasion Pages</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Creator</th>
+                    <th>Theme</th>
+                    <th>Status</th>
+                    <th>Views</th>
+                    <th>Manage Content</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pages}">
+                    <td>
+                        <div style="font-weight:700;" th:text="${p.title}">Title</div>
+                        <div style="font-size:0.82rem;color:var(--text-muted);" th:text="'/p/' + ${p.slug}">/p/slug</div>
+                    </td>
+                    <td>
+                        <div th:text="${p.creatorName}">Creator</div>
+                        <div style="font-size:0.82rem;color:var(--text-muted);" th:text="${p.creatorEmail}">email</div>
+                    </td>
+                    <td th:text="${p.templateName}">Template</td>
+                    <td>
+                        <span th:if="${p.published}" class="badge badge-published">Published</span>
+                        <span th:unless="${p.published}" class="badge badge-draft">Draft</span>
+                    </td>
+                    <td th:text="${p.viewCount}">0</td>
+                    <td>
+                        <div class="actions-row">
+                            <a th:href="@{'/occasion/preview/' + ${p.id}}" target="_blank" class="btn btn-secondary btn-sm">Preview</a>
+                            <form th:if="${p.published}" th:action="@{'/admin/pages/' + ${p.id} + '/unpublish'}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-warning btn-sm">Unpublish</button>
+                            </form>
+                            <form th:if="${!p.published}" th:action="@{'/admin/pages/' + ${p.id} + '/publish'}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Publish</button>
+                            </form>
+                            <form th:action="@{'/admin/pages/' + ${p.id} + '/delete'}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete this page permanently?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
