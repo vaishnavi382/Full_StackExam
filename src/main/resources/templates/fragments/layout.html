@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | OccasionCraft'">OccasionCraft</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header class="navbar" th:fragment="navbar">
+    <div class="container navbar-inner">
+        <a th:href="@{/}" class="brand">
+            <span class="brand-badge">O</span>
+            <span>OccasionCraft</span>
+        </a>
+
+        <nav class="nav-links">
+            <a th:href="@{/}" class="nav-link">Home</a>
+
+            <span sec:authorize="isAuthenticated()" style="display:inline-flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+                <a th:href="@{/occasion/new}" class="btn btn-primary btn-sm">+ Create Page</a>
+                <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')" class="nav-link">Admin</a>
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+                </form>
+            </span>
+
+            <span sec:authorize="!isAuthenticated()" style="display:inline-flex;align-items:center;gap:0.6rem;">
+                <a th:href="@{/login}" class="nav-link">Login</a>
+                <a th:href="@{/register}" class="btn btn-primary btn-sm">Get Started</a>
+            </span>
+        </nav>
+    </div>
+</header>
+
+<footer class="footer" th:fragment="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+        <span>OccasionCraft — PS13 Custom Occasion Page Generator</span>
+        <span>Built with Spring Boot, Thymeleaf, MySQL &amp; ZXing</span>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container" style="padding:4rem 1.25rem;max-width:640px;">
+    <div class="card" style="text-align:center;">
+        <div style="font-size:3rem;font-weight:800;color:var(--primary);" th:text="${statusCode ?: 404}">404</div>
+        <h1 style="margin:0.5rem 0;" th:text="${errorTitle ?: 'Something went wrong'}">Page Not Found</h1>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;"
+           th:text="${errorMessage ?: 'The requested page could not be found or is unavailable.'}">
+            Error message
+        </p>
+        <a th:href="@{/}" class="btn btn-primary">Return Home</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

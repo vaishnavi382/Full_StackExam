@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="pill">PS13 · Custom Occasion Page Generator</span>
+                <h1 class="hero-title">Craft Personalized Birthday &amp; Anniversary Webpages in Minutes</h1>
+                <p class="hero-subtitle">
+                    Combine heartfelt messages in English, Hindi, or Hinglish with your favorite photos,
+                    choose from three handcrafted themes, and share instantly via unique URLs and QR codes.
+                </p>
+                <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+                    <a th:href="@{/occasion/new}" sec:authorize="isAuthenticated()" class="btn btn-primary">Create an Occasion Page</a>
+                    <a th:href="@{/register}" sec:authorize="!isAuthenticated()" class="btn btn-primary">Start Creating Free</a>
+                    <a th:href="@{/login}" sec:authorize="!isAuthenticated()" class="btn btn-secondary">Sign In</a>
+                    <a th:href="@{/dashboard}" sec:authorize="isAuthenticated()" class="btn btn-secondary">Go to Dashboard</a>
+                </div>
+            </div>
+
+            <div class="card" style="background:linear-gradient(145deg,#ffffff,#f5f3ff);">
+                <h3 style="margin-top:0;">Everything You Need</h3>
+                <ul style="padding-left:1.2rem;margin:0;color:var(--text-muted);display:grid;gap:0.55rem;">
+                    <li><strong>Multi-Step Wizard:</strong> Guided creation with live template preview.</li>
+                    <li><strong>3 Original Themes:</strong> Switch themes anytime without losing content.</li>
+                    <li><strong>Multilingual:</strong> English, Hindi, and Hinglish labels.</li>
+                    <li><strong>Photo Gallery:</strong> Upload multiple JPG, PNG, or WebP photos (up to 5 MB each).</li>
+                    <li><strong>QR Code &amp; URL Sharing:</strong> Publish, unpublish, and download QR codes.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="padding:2.5rem 1.25rem;">
+        <h2 style="margin-bottom:0.4rem;">Three Original Templates</h2>
+        <p style="color:var(--text-muted);margin-top:0;margin-bottom:1.5rem;">
+            Pick a style that matches the celebration — switch templates anytime without losing your text or photos.
+        </p>
+        <div class="grid grid-3">
+            <div class="card" th:each="tpl : ${templates}">
+                <div style="height:8px;border-radius:999px;margin-bottom:1rem;"
+                     th:styleappend="'background:' + ${tpl.accentColor}"></div>
+                <h3 th:text="${tpl.name}" style="margin:0 0 0.5rem;">Template Name</h3>
+                <p th:text="${tpl.description}" style="color:var(--text-muted);margin:0;">Template description</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
