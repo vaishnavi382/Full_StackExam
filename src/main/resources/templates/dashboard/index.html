@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Creator Dashboard')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container" style="padding:2rem 1.25rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+            <h1 style="margin:0;">Creator Dashboard</h1>
+            <p style="margin:0.25rem 0 0;color:var(--text-muted);">
+                Welcome back, <strong th:text="${creatorName}">Creator</strong>
+            </p>
+        </div>
+        <a th:href="@{/occasion/new}" class="btn btn-primary">+ Create New Occasion Page</a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-4" style="margin-bottom:2rem;">
+        <div class="stat-card">
+            <div class="stat-label">Total Pages</div>
+            <div class="stat-value" th:text="${stats.totalPages}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Published Pages</div>
+            <div class="stat-value" style="color:var(--success);" th:text="${stats.publishedPages}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Draft Pages</div>
+            <div class="stat-value" style="color:var(--warning);" th:text="${stats.draftPages}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Views</div>
+            <div class="stat-value" style="color:var(--primary);" th:text="${stats.totalViews}">0</div>
+        </div>
+    </div>
+
+    <!-- Pages Table -->
+    <div th:if="${#lists.isEmpty(pages)}" class="card" style="text-align:center;padding:3rem 1.5rem;">
+        <h3 style="margin-top:0;">No occasion pages yet</h3>
+        <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+            Create your first personalized birthday or anniversary page using our guided wizard.
+        </p>
+        <a th:href="@{/occasion/new}" class="btn btn-primary">Create Your First Page</a>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(pages)}" class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title &amp; Recipient</th>
+                    <th>Type &amp; Theme</th>
+                    <th>Language</th>
+                    <th>Status</th>
+                    <th>Views</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pages}">
+                    <td>
+                        <div style="font-weight:700;" th:text="${p.title}">Title</div>
+                        <div style="font-size:0.84rem;color:var(--text-muted);">
+                            For <span th:text="${p.recipientName}">Recipient</span> ·
+                            <span th:text="${p.mediaCount}">0</span> photo(s)
+                        </div>
+                        <div th:if="${p.published}" style="font-size:0.8rem;margin-top:0.25rem;">
+                            <a th:href="@{'/p/' + ${p.slug}}" target="_blank"
+                               style="color:var(--primary);text-decoration:underline;"
+                               th:text="'/p/' + ${p.slug}">/p/slug</a>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="font-weight:600;" th:text="${p.occasionType}">BIRTHDAY</div>
+                        <div style="font-size:0.84rem;color:var(--text-muted);" th:text="${p.templateName}">Template</div>
+                    </td>
+                    <td th:text="${p.language.displayName}">English</td>
+                    <td>
+                        <span th:if="${p.published}" class="badge badge-published">Published</span>
+                        <span th:unless="${p.published}" class="badge badge-draft">Draft</span>
+                    </td>
+                    <td style="font-weight:700;" th:text="${p.viewCount}">0</td>
+                    <td>
+                        <div class="actions-row">
+                            <a th:href="@{'/occasion/preview/' + ${p.id}}" target="_blank" class="btn btn-secondary btn-sm">Preview</a>
+                            <a th:href="@{'/occasion/edit/' + ${p.id}}" class="btn btn-secondary btn-sm">Edit</a>
+
+                            <form th:action="@{'/occasion/duplicate/' + ${p.id}}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-secondary btn-sm">Duplicate</button>
+                            </form>
+
+                            <form th:if="${!p.published}" th:action="@{'/occasion/publish/' + ${p.id}}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Publish</button>
+                            </form>
+
+                            <form th:if="${p.published}" th:action="@{'/occasion/unpublish/' + ${p.id}}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-warning btn-sm">Unpublish</button>
+                            </form>
+
+                            <button th:if="${p.published}" type="button" class="btn btn-primary btn-sm qr-open-btn"
+                                    th:data-page-id="${p.id}"
+                                    th:data-title="${p.title}"
+                                    th:data-url="${basePublicUrl + p.slug}">
+                                QR Code
+                            </button>
+
+                            <a th:if="${p.published}" th:href="@{'/qr/' + ${p.id} + '/download'}" class="btn btn-secondary btn-sm">
+                                Download QR
+                            </a>
+
+                            <form th:action="@{'/occasion/delete/' + ${p.id}}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete this occasion page permanently?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<!-- QR Modal -->
+<div id="qrModal" class="modal-backdrop" th:data-auto-open-id="${justPublishedId}">
+    <div class="modal-card">
+        <h3 id="qrModalTitle" style="margin-top:0;">Share Occasion Page</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
+            Scan this QR code or share the unique URL below.
+        </p>
+        <img id="qrModalImg" src="" alt="QR Code"
+             style="width:220px;height:220px;margin:0 auto 1rem;border:1px solid var(--border);border-radius:12px;">
+        <div style="display:flex;gap:0.5rem;margin-bottom:1rem;">
+            <input id="qrModalUrl" class="form-control" type="text" readonly>
+            <button type="button" id="copyUrlBtn" class="btn btn-secondary btn-sm">Copy</button>
+        </div>
+        <div style="display:flex;gap:0.65rem;justify-content:center;">
+            <a id="qrDownloadLink" href="#" class="btn btn-primary">Download QR PNG</a>
+            <button type="button" id="closeQrModalBtn" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>
