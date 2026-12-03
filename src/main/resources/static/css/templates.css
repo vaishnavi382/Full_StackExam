@@ -1,0 +1,394 @@
+/* Shared 3D & Animated Occasion Page Styles */
+.occasion-shell {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    padding: 3rem 1.25rem 4.5rem;
+    perspective: 1400px;
+}
+
+.occasion-container {
+    max-width: 940px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    transform-style: preserve-3d;
+}
+
+.occasion-card {
+    border-radius: 26px;
+    padding: clamp(1.6rem, 4vw, 3.2rem);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    animation: card3dEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card3dEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(28px) rotateX(8deg) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+    }
+}
+
+.occasion-badge {
+    display: inline-block;
+    padding: 0.48rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+    transform: translateZ(24px);
+}
+
+.occasion-title {
+    font-size: clamp(1.95rem, 4.6vw, 3.3rem);
+    line-height: 1.14;
+    margin: 0 0 0.75rem;
+    transform: translateZ(20px);
+}
+
+.occasion-recipient {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    margin: 0 0 1.5rem;
+    transform: translateZ(14px);
+}
+
+.occasion-message-box {
+    border-radius: 18px;
+    padding: 1.6rem;
+    margin: 1.5rem 0 2rem;
+    white-space: pre-line;
+    font-size: 1.08rem;
+    line-height: 1.78;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 24px rgba(15, 23, 42, 0.06);
+    transform: translateZ(12px);
+}
+
+.occasion-sender {
+    font-weight: 700;
+    font-size: 1.08rem;
+    margin-top: 1.25rem;
+    transform: translateZ(14px);
+}
+
+.occasion-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.25rem;
+    perspective: 900px;
+}
+
+.gallery-photo {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+    transform: translateZ(0) rotateY(0deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+}
+
+.gallery-photo:hover {
+    transform: translateY(-6px) scale(1.03) rotateX(3deg);
+    box-shadow: 0 22px 38px rgba(15, 23, 42, 0.24);
+}
+
+.gallery-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.gallery-photo:hover img {
+    transform: scale(1.06);
+}
+
+.occasion-share-bar {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================================
+   TEMPLATE 1: BIRTHDAY CELEBRATION (3D Festive + Balloons + Confetti)
+   ========================================================= */
+.theme-birthday-celebration {
+    background: linear-gradient(135deg, #ffe4e6 0%, #fef9c3 45%, #dbeafe 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 14s ease infinite;
+    color: #1e1b4b;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.theme-birthday-celebration .occasion-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 3px solid #f472b6;
+    box-shadow:
+        0 28px 60px -12px rgba(236, 72, 153, 0.32),
+        0 12px 24px -8px rgba(99, 102, 241, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.theme-birthday-celebration .occasion-badge {
+    background: linear-gradient(135deg, #ff5e7e, #ff9966);
+    color: #fff;
+    animation: pulseBadge 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+    0%, 100% { transform: translateZ(24px) scale(1); }
+    50% { transform: translateZ(28px) scale(1.04); }
+}
+
+.theme-birthday-celebration .occasion-title {
+    background: linear-gradient(135deg, #db2777, #7c3aed, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.theme-birthday-celebration .occasion-message-box {
+    background: linear-gradient(135deg, #fdf2f8, #eef2ff);
+    border-left: 5px solid #ec4899;
+}
+
+.balloons-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -130px;
+    width: 54px;
+    height: 68px;
+    border-radius: 50% 50% 48% 48%;
+    opacity: 0.85;
+    box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.18), inset 8px 10px 16px rgba(255, 255, 255, 0.55), 0 12px 24px rgba(0, 0, 0, 0.12);
+    animation: floatUp3D 11s linear infinite;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    width: 2px;
+    height: 30px;
+    background: rgba(15, 23, 42, 0.25);
+}
+
+@keyframes floatUp3D {
+    0% {
+        transform: translateY(0) rotate(-6deg) scale(0.95);
+    }
+    50% {
+        transform: translateY(-58vh) rotate(7deg) scale(1.05);
+    }
+    100% {
+        transform: translateY(-120vh) rotate(-6deg) scale(0.95);
+    }
+}
+
+/* =========================================================
+   TEMPLATE 2: MINIMAL ELEGANCE (3D Editorial Paper Elevation)
+   ========================================================= */
+.theme-minimal-elegance {
+    background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #0f172a;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.theme-minimal-elegance .occasion-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    box-shadow:
+        0 30px 70px -15px rgba(15, 23, 42, 0.16),
+        0 10px 25px -10px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 #ffffff;
+}
+
+.theme-minimal-elegance .occasion-badge {
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+}
+
+.theme-minimal-elegance .occasion-title {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+}
+
+.theme-minimal-elegance .occasion-recipient {
+    color: #475569;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 500;
+}
+
+.theme-minimal-elegance .occasion-message-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   TEMPLATE 3: ROMANTIC ANNIVERSARY (3D Rose-Gold + Floating Petals)
+   ========================================================= */
+.theme-romantic-anniversary {
+    background: linear-gradient(160deg, #fff1f2 0%, #fecdd3 45%, #fdf2f8 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 16s ease infinite;
+    color: #4c0519;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.theme-romantic-anniversary .occasion-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 2px solid #fda4af;
+    box-shadow:
+        0 30px 65px -14px rgba(190, 24, 93, 0.28),
+        0 12px 28px -8px rgba(244, 63, 94, 0.18),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.theme-romantic-anniversary .occasion-badge {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.theme-romantic-anniversary .occasion-title {
+    color: #881337;
+}
+
+.theme-romantic-anniversary .occasion-message-box {
+    background: linear-gradient(135deg, #fff5f7, #fff1f2);
+    border: 1px solid #fecdd3;
+    border-left: 5px solid #be123c;
+}
+
+.floral-corner {
+    font-size: 1.6rem;
+    letter-spacing: 0.45rem;
+    color: #be123c;
+    margin-bottom: 0.65rem;
+    animation: gentleGlow 3s ease-in-out infinite;
+}
+
+@keyframes gentleGlow {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+.petals-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -40px;
+    width: 18px;
+    height: 22px;
+    border-radius: 75% 0 75% 10%;
+    background: linear-gradient(135deg, #fb7185, #be123c);
+    opacity: 0.65;
+    box-shadow: 0 4px 10px rgba(190, 24, 93, 0.25);
+    animation: petalFall 10s linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+    }
+    50% {
+        transform: translateY(55vh) rotate(180deg) translateX(28px);
+    }
+    100% {
+        transform: translateY(112vh) rotate(360deg) translateX(-18px);
+    }
+}
+
+/* Confetti canvas */
+#confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1.5rem;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-height: 88vh;
+    max-width: 92vw;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .occasion-card,
+    .theme-birthday-celebration,
+    .theme-romantic-anniversary,
+    .theme-birthday-celebration .occasion-badge,
+    .floral-corner {
+        animation: none !important;
+    }
+    .balloon,
+    .petal {
+        animation: none !important;
+        display: none;
+    }
+    .gallery-photo:hover,
+    .gallery-photo:hover img {
+        transform: none !important;
+    }
+}
