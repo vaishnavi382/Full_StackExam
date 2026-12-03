@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${page.title}">Occasion Page</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/templates.css}">
+</head>
+<body>
+
+<div th:if="${isPreview}"
+     style="background:#0f172a;color:#fff;padding:0.65rem 1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;position:sticky;top:0;z-index:50;">
+    <span style="font-size:0.9rem;">
+        <strong>Preview Mode</strong> — Status:
+        <span th:text="${page.published ? 'Published' : 'Draft (not publicly accessible)'}">Draft</span>
+    </span>
+    <div style="display:flex;gap:0.5rem;">
+        <a th:href="@{'/occasion/edit/' + ${page.id}}" class="btn btn-secondary btn-sm">Edit Page</a>
+        <a th:href="@{/dashboard}" class="btn btn-primary btn-sm">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="occasion-shell" th:classappend="${page.template.themeClass}"
+     th:data-template-code="${page.template.code}">
+
+    <!-- Confetti canvas & 3D Balloons for Birthday Celebration -->
+    <canvas id="confettiCanvas" th:if="${page.template.code == 'BIRTHDAY_CELEBRATION'}"></canvas>
+    <div class="balloons-layer" th:if="${page.template.code == 'BIRTHDAY_CELEBRATION'}">
+        <div class="balloon" style="left:8%;background:#ff5e7e;animation-delay:0s;"></div>
+        <div class="balloon" style="left:24%;background:#f59e0b;animation-delay:2.5s;"></div>
+        <div class="balloon" style="left:48%;background:#3b82f6;animation-delay:1.2s;"></div>
+        <div class="balloon" style="left:72%;background:#10b981;animation-delay:3.8s;"></div>
+        <div class="balloon" style="left:89%;background:#a855f7;animation-delay:1.9s;"></div>
+    </div>
+
+    <!-- Floating Petals for Romantic Anniversary -->
+    <div class="petals-layer" th:if="${page.template.code == 'ROMANTIC_ANNIVERSARY'}">
+        <div class="petal" style="left:10%;animation-delay:0s;"></div>
+        <div class="petal" style="left:25%;animation-delay:2.2s;"></div>
+        <div class="petal" style="left:42%;animation-delay:4.5s;"></div>
+        <div class="petal" style="left:60%;animation-delay:1.4s;"></div>
+        <div class="petal" style="left:78%;animation-delay:3.6s;"></div>
+        <div class="petal" style="left:90%;animation-delay:5.1s;"></div>
+    </div>
+
+    <div class="occasion-container">
+        <article class="occasion-card">
+            <div class="floral-corner" th:if="${page.template.code == 'ROMANTIC_ANNIVERSARY'}">
+                &#10047; &#10084; &#10047;
+            </div>
+
+            <span class="occasion-badge" th:text="${labels['badge']}">Happy Birthday</span>
+
+            <h1 class="occasion-title" th:text="${page.title}">Happy Birthday Rahul!</h1>
+
+            <p class="occasion-recipient">
+                <span th:text="${labels['forLabel']}">Dedicated To</span>:
+                <span th:text="${page.recipientName}">Rahul</span>
+            </p>
+
+            <section>
+                <div style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.7;"
+                     th:text="${labels['messageTitle']}">A Special Message For You</div>
+                <div class="occasion-message-box" th:text="${page.personalMessage}">
+                    Personal message
+                </div>
+            </section>
+
+            <section th:if="${!#lists.isEmpty(page.mediaList)}" style="margin-top:2rem;">
+                <h3 style="margin-bottom:0.5rem;" th:text="${labels['galleryTitle']}">Cherished Memories</h3>
+                <div class="occasion-gallery">
+                    <div class="gallery-photo" th:each="photo : ${page.mediaList}">
+                        <img th:src="@{${photo.publicUrl}}" th:alt="${photo.originalFileName}" class="lightbox-trigger">
+                    </div>
+                </div>
+            </section>
+
+            <div class="occasion-sender">
+                <span th:text="${labels['fromLabel']}">With Love From</span>:
+                <span th:text="${page.senderName}">Priya</span>
+            </div>
+
+            <div class="occasion-share-bar">
+                <div style="font-size:0.88rem;opacity:0.8;">
+                    <span th:text="${labels['madeWith']}">Crafted With Care</span> ·
+                    <span th:text="${page.template.name}">Template</span>
+                </div>
+
+                <div th:if="${page.published}" style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+                    <img th:src="@{'/api/qr/public/' + ${page.slug}}" alt="Page QR Code"
+                         style="width:72px;height:72px;border-radius:8px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,0.1);">
+                    <div style="display:flex;flex-direction:column;gap:0.35rem;">
+                        <span style="font-size:0.82rem;font-weight:700;" th:text="${labels['shareLabel']}">Share This Page</span>
+                        <a th:href="@{'/qr/public/' + ${page.slug} + '/download'}" class="btn btn-secondary btn-sm">
+                            Download QR
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+
+<!-- Photo Lightbox -->
+<div id="photoLightbox" class="lightbox">
+    <img id="lightboxImg" src="" alt="Enlarged memory">
+</div>
+
+<script th:src="@{/js/occasion-view.js}"></script>
+</body>
+</html>
